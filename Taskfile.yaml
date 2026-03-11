@@ -1,0 +1,16 @@
+version: '3'
+
+tasks:
+  build:windows:
+    desc: Build Windows 11 Packager Image for UTM
+    cmds:
+      - PACKER_LOG=1 packer init windows-flutter-dev/
+      - PACKER_LOG=1 packer build  -var-file=./windows-flutter-dev/windows-11-aarch64.pkrvars.hcl windows-flutter-dev/
+  
+  push:windows:
+    desc: Push Windows 11 Packager Image for UTM to Vagrant Cloud
+    env:
+      VAGRANT_CLOUD_TOKEN: ${VAGRANT_CLOUD_TOKEN}
+    cmds:
+      - vagrant cloud auth whoami
+      - vagrant cloud publish chiken-wire/windows-11-arm64-flutter-dev 0.0.1 utm builds/windows-11-aarch64.box -d "Windows 11 ARM64 Flutter Dev" --version-description "Initial Build" --release --short-description "Windows 11 ARM64 Flutter Dev" --force --debug

@@ -1,0 +1,8 @@
+output-vm
+.vm-cache
+.DS_Store
+builds
+Vagrantfile
+packer_vm*
+share
+.vagrant
